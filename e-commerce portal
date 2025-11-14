@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Easy Portal</title>
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Poppins:wght@300;400;600;700&display=swap');
+  .glitch {
+    position: relative;
+    color: #4deaff;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 3rem;
+    font-weight: 900;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    user-select: none;
+  }
+  .glitch::before,
+  .glitch::after {
+    content: attr(data-text);
+    position: absolute;
+    left: 0;
+    top: 0;
+    opacity: 0.7;
+  }
+  .glitch::before {
+    color: #00eaff;
+    animation: glitchTop 2s infinite ease-in-out;
+  }
+  .glitch::after {
+    color: #00aaff;
+    animation: glitchBottom 2.5s infinite ease-in-out;
+  }
+
+  @keyframes glitchTop {
+    0% { transform: translate(2px, -2px); }
+    50% { transform: translate(-2px, 1px); }
+    100% { transform: translate(1px, 2px); }
+  }
+  @keyframes glitchBottom {
+    0% { transform: translate(-2px, 2px); }
+    50% { transform: translate(2px, -1px); }
+    100% { transform: translate(-1px, -2px); }
+  }
+
+  /* NEW Background */
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #0a0f29, #1b2653, #2a3b8f);
+    color: #e3f6ff;
+  }
+
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 40px;
+    background: rgba(0, 50, 150, 0.4);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid #4deaff55;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  nav a {
+    color: #a6e8ff;
+    text-decoration: none;
+    font-weight: 600;
+    margin-left: 22px;
+    font-size: 1.1rem;
+    padding: 6px 12px;
+    transition: 0.3s ease;
+  }
+  nav a:hover {
+    color: #4deaff;
+    text-shadow: 0 0 10px #00d9ff;
+  }
+
+  main {
+    max-width: 1400px;
+    margin: 50px auto;
+    padding: 20px 40px;
+  }
+
+  section {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid #4deaff33;
+    border-radius: 15px;
+    margin-bottom: 50px;
+    padding: 35px;
+    backdrop-filter: blur(10px);
+  }
+
+  h2 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 2rem;
+    color: #4deaff;
+    border-bottom: 2px solid #4deaff66;
+    padding-bottom: 8px;
+    margin-bottom: 22px;
+  }
+
+  p {
+    font-size: 1.1rem;
+    color: #d9f7ff;
+  }
+
+  /* Product Grid */
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(260px,1fr));
+    gap: 28px;
+  }
+
+  .product-card {
+    background: rgba(0, 75, 150, 0.25);
+    border: 1px solid #4deaff33;
+    padding: 20px;
+    border-radius: 15px;
+    transition: 0.3s ease;
+    text-align: center;
+    backdrop-filter: blur(10px);
+  }
+  .product-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 0 20px #4deaff88;
+  }
+
+  .product-img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 14px;
+  }
+
+  .product-name {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #76e6ff;
+  }
+
+  .product-price {
+    font-size: 1.4rem;
+    margin: 10px 0;
+    color: #4deaff;
+  }
+
+  /* Comments */
+  .comment {
+    background: rgba(255,255,255,0.06);
+    border-left: 4px solid #4deaff;
+    padding: 18px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+  }
+
+  /* Form */
+  input, textarea {
+    width: 100%;
+    padding: 14px;
+    border-radius: 10px;
+    border: 1px solid #4deaff66;
+    background: rgba(255,255,255,0.07);
+    color: #d8f8ff;
+    margin-top: 5px;
+  }
+
+  button {
+    margin-top: 18px;
+    padding: 14px 38px;
+    font-weight: 700;
+    background: #00c3ff;
+    border: none;
+    border-radius: 25px;
+    font-size: 1.2rem;
+    color: #00121f;
+    transition: 0.3s ease;
+  }
+  button:hover {
+    background: #4deaff;
+    transform: scale(1.05);
+  }
+
+  footer {
+    text-align: center;
+    padding: 20px;
+    background: rgba(0, 60, 150, 0.4);
+    margin-top: 40px;
+  }
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1 class="glitch" data-text="Easy Portal">Easy Portal</h1>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#fashion">Fashion</a>
+    <a href="#electronics">Electronics</a>
+    <a href="#accessories">Accessories</a>
+    <a href="#comments">Comments</a>
+    <a href="#login">Login</a>
+  </nav>
+</header>
+
+<main>
+
+<section id="home">
+  <h2 class="glitch" data-text="Welcome to Easy Portal">Welcome to Easy Portal</h2>
+  <p>Your all-in-one smart shopping portal with a futuristic neon UI and AI-enhanced experience.</p>
+</section>
+
+<section id="fashion">
+  <h2 class="glitch" data-text="Fashion">Fashion</h2>
+  <div class="product-grid">
+
+    <div class="product-card">
+      <img src="https://theglossychic.com/wp-content/uploads/2020/05/115E60D1-E2E7-4E44-9983-92FF7EA07BBD.jpeg" class="product-img">
+      <div class="product-name">Blue Flow Dress</div>
+      <div class="product-price">₹12,499</div>
+    </div>
+
+    <div class="product-card">
+      <img src="https://i.pinimg.com/originals/cc/07/03/cc0703e74b8558e8b02ed5ff4ef26788.jpg" class="product-img">
+      <div class="product-name">Urban Sneakers</div>
+      <div class="product-price">₹5,999</div>
+    </div>
+
+  </div>
+</section>
+
+<section id="electronics">
+  <h2 class="glitch" data-text="Electronics">Electronics</h2>
+  <div class="product-grid">
+
+    <div class="product-card">
+      <img src="https://img.freepik.com/premium-photo/samsung-smart-watch-someone-s-wrist-with-colorful-lights-background-text_197463-11521.jpg" class="product-img">
+      <div class="product-name">Aqua Smartwatch</div>
+      <div class="product-price">₹9,999</div>
+    </div>
+
+    <div class="product-card">
+      <img src="https://img.freepik.com/premium-photo/pair-headphones-with-led-lights-them_869640-230027.jpg" class="product-img">
+      <div class="product-name">Neon Headphones</div>
+      <div class="product-price">₹7,899</div>
+    </div>
+
+  </div>
+</section>
+
+<section id="accessories">
+  <h2 class="glitch" data-text="Accessories">Accessories</h2>
+
+  <div class="product-grid">
+    <div class="product-card">
+      <img src="https://th.bing.com/th/id/OIP.KPaZfsHXqqpg3FtrpuqdsAHaEo" class="product-img">
+      <div class="product-name">Mini Bluetooth Speaker</div>
+      <div class="product-price">₹2,499</div>
+    </div>
+  </div>
+
+</section>
+
+<section id="comments">
+  <h2 class="glitch" data-text="Customer Comments">Customer Comments</h2>
+
+  <div class="comment">
+    “Amazing UI and experience! Easy Portal feels futuristic.”
+  </div>
+  <div class="comment">
+    “Smooth navigation, beautiful colors, awesome products!”
+  </div>
+</section>
+
+<section id="login" style="max-width:480px;margin:auto;">
+  <h2 class="glitch" data-text="Login">Login</h2>
+
+  <form>
+    <label>Email:</label>
+    <input type="email" required>
+
+    <label>Password:</label>
+    <input type="password" required>
+
+    <button>Login</button>
+  </form>
+</section>
+
+</main>
+
+<footer>
+  © 2025 Easy Portal — All Rights Reserved.
+</footer>
+
+</body>
+</html>
